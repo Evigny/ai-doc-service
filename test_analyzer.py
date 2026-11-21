@@ -40,3 +40,9 @@ def test_fallback_when_llm_fails(monkeypatch):
 
     monkeypatch.setattr(analyzer, "analyze_llm", broken)
     assert analyze(SAMPLE)["number"] == "15"
+
+def test_parse_converts_numbers_to_strings():
+    raw = '{"number": 15, "date": "12.03.2026", "amount": 120000}'
+    result = parse_llm_json(raw)
+    assert result["number"] == "15"
+    assert result["amount"] == "120000" 

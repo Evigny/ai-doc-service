@@ -34,8 +34,10 @@ def parse_llm_json(raw: str) -> dict:
     data = json.loads(cleaned)  # при плохом JSON выбросит ValueError
     if not isinstance(data, dict):
         raise ValueError("Ответ модели не является объектом JSON")
-    return {field: data.get(field) for field in FIELDS}
-
+    return {
+        field: (str(data[field]) if data.get(field) is not None else None)
+        for field in FIELDS
+    }
 
 def analyze_llm(text: str) -> dict:
     """Вызов нейросети через OpenAI-совместимый API (DeepSeek, Ollama и др.)."""
